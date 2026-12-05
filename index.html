@@ -1918,6 +1918,55 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    cursor: zoom-in;
+  }
+  /* Lightbox */
+  .lb-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.92);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    isolation: isolate;
+  }
+  .lb-overlay.open { display: flex; }
+  .lb-overlay img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    opacity: 1 !important;
+  }
+  .lb-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: #fff;
+    font-size: 36px;
+    line-height: 1;
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: .8;
+  }
+  .lb-close:hover { opacity: 1; }
+  .lb-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 14px;
+    background: rgba(0,0,0,.5);
+    padding: 6px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
   }
   .com-overlay {
     position: absolute;
@@ -2449,6 +2498,12 @@ function cambiarIdioma(lang, btn) {
             <p class="com-ev">Fiestas Patrias</p>
           </div>
         </div>
+        <div class="com-card">
+          <img src="./nuestra-comunidad/7.jpg" alt="Casa Blue House" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div class="com-overlay">
+            <p class="com-ev">Casa Blue House</p>
+          </div>
+        </div>
         <div class="com-card com-ig-card">
           <a href="https://www.instagram.com/homyrooms/" target="_blank" rel="noopener" class="com-ig-link">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -2458,6 +2513,13 @@ function cambiarIdioma(lang, btn) {
       </div>
     </div>
   </div>
+</div>
+
+<!-- Lightbox overlay -->
+<div class="lb-overlay" id="lbOverlay" onclick="cerrarLb()">
+  <button class="lb-close" onclick="cerrarLb()">&times;</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-caption" id="lbCaption"></div>
 </div>
 
 <div class="contacto-section">
@@ -2499,11 +2561,11 @@ function cambiarIdioma(lang, btn) {
     { id: 5,  nombre: "CASA EULOGIA",   icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇲🇽','🇨🇴','🇫🇷','🇨🇭','🇨🇱','🇵🇪'], 2027: ['🇨🇱','🇨🇭'] } },
     { id: 6,  nombre: "DEPTO-ROMAN",    icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸'], 2027: [] } },
     { id: 7,  nombre: "CASA HUÉSPEDES", icono: "", direccion: "Providencia", paises: { 2026: [], 2027: [] } },
-    { id: 8,  nombre: "CASA OASIS",     icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇲🇽','🇫🇷','🇺🇸','🇬🇧','🇩🇪'], 2027: [] } },
+    { id: 8,  nombre: "CASA OASIS",     icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇲🇽','🇫🇷','🇺🇸','🇬🇧','🇩🇪','🇷🇴'], 2027: ['🇫🇷','🇬🇧'] } },
     { id: 9,  nombre: "CASA PALMERA",   icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇫🇷','🇸🇪','🇵🇪'], 2027: ['🇫🇷','🇵🇪'] } },
     { id: 10, nombre: "CASA MAR",       icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇫🇷'], 2027: [] } },
     { id: 11, nombre: "BLUE HOUSE",     icono: "", direccion: "Providencia", paises: { 2026: ['🇩🇪','🇫🇷','🇪🇸','🇵🇪','🇲🇽'], 2027: [] } },
-    { id: 12, nombre: "CASA CASTILLO",  icono: "", direccion: "Providencia", paises: { 2026: ['🇩🇪','🇨🇱','🇫🇷'], 2027: [] } },
+    { id: 12, nombre: "CASA CASTILLO",  icono: "", direccion: "Providencia", paises: { 2026: ['🇩🇪','🇨🇱','🇫🇷','🇦🇷'], 2027: [] } },
   ];
 
   // ══════════════════════════════════════════════════════
@@ -4050,7 +4112,7 @@ function cambiarIdioma(lang, btn) {
     {
       id: 178, casaId: 8,
       nombre: "Habitación 7 - Piso 2",
-      precio: 430000, estado: "disponible", m2: 0,
+      precio: 430000, estado: "ocupado", m2: 0,
       bano: "compartido", amoblada: true,
       descripcion: "",
       imagenes: [
@@ -4062,7 +4124,7 @@ function cambiarIdioma(lang, btn) {
     {
       id: 179, casaId: 8,
       nombre: "Habitación 8 - Piso 2",
-      precio: 460000, estado: "disponible", m2: 0,
+      precio: 460000, estado: "ocupado", m2: 0,
       bano: "compartido", amoblada: true,
       descripcion: "",
       imagenes: [
@@ -4098,7 +4160,7 @@ function cambiarIdioma(lang, btn) {
     {
       id: 182, casaId: 8,
       nombre: "Habitación 11 - Piso 2",
-      precio: 400000, estado: "disponible", m2: 0,
+      precio: 400000, estado: "ocupado", m2: 0,
       bano: "compartido", amoblada: true,
       descripcion: "",
       imagenes: [
@@ -5683,6 +5745,30 @@ function cambiarIdioma(lang, btn) {
     if (leftEl)    leftEl.textContent     = `Quedan ${left} piezas`;
     if (counterEl) counterEl.style.display = 'block';
   }
+
+  // ── LIGHTBOX ──
+  function abrirLb(src, caption) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCaption').textContent = caption || '';
+    document.getElementById('lbOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function cerrarLb() {
+    document.getElementById('lbOverlay').classList.remove('open');
+    document.getElementById('lbImg').src = '';
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarLb(); });
+  // Attach click to all com-card images
+  document.querySelectorAll('.com-card img').forEach(img => {
+    img.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const overlay = this.parentElement.querySelector('.com-overlay');
+      const ev   = overlay ? (overlay.querySelector('.com-ev')?.textContent   || '') : '';
+      const casa = overlay ? (overlay.querySelector('.com-casa')?.textContent || '') : '';
+      abrirLb(this.src, [ev, casa].filter(Boolean).join(' · '));
+    });
+  });
 
   let mostrarTodas = false;
   function filtrar() {
