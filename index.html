@@ -2030,6 +2030,50 @@
 </head>
 <body>
 
+<!-- ── MODAL ANUNCIO ── -->
+<div id="modalAnuncio" style="position:fixed;inset:0;background:rgba(0,0,0,.25);backdrop-filter:blur(3px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#1c1c1e;border-radius:14px;width:100%;max-width:400px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+    <!-- Barra macOS -->
+    <div style="background:#2c2c2e;padding:12px 16px;display:flex;align-items:center;gap:8px;">
+      <span onclick="document.getElementById('modalAnuncio').style.display='none'" style="width:13px;height:13px;border-radius:50%;background:#ff5f57;display:inline-block;cursor:pointer;"></span>
+      <span style="width:13px;height:13px;border-radius:50%;background:#febc2e;display:inline-block;"></span>
+      <span style="width:13px;height:13px;border-radius:50%;background:#28c840;display:inline-block;"></span>
+    </div>
+    <!-- Contenido -->
+    <div style="padding:32px 28px 28px;text-align:center;color:#fff;">
+      <img src="./logo/foto-portada.jpeg" alt="Homy Rooms" style="width:80px;height:80px;border-radius:50%;object-fit:contain;background:#fff;padding:6px;margin-bottom:14px;border:3px solid #2ABCBC;">
+      <h2 style="font-size:1.1rem;font-weight:700;margin:0 0 12px;letter-spacing:.3px;color:#2ABCBC;">Mensaje del día</h2>
+      <p style="font-size:0.95rem;line-height:1.6;color:#d1d1d6;margin:0 0 24px;">¿Buscas habitación para prácticas, intercambio de verano o llegas a Chile <strong style="color:#fff;">antes de marzo</strong>? Contáctanos — siempre buscamos la forma de ayudarte.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/56964942164?text=Hola%2C%20busco%20habitaci%C3%B3n%20para%20pr%C3%A1cticas%20o%20verano." target="_blank" rel="noopener" onclick="document.getElementById('modalAnuncio').style.display='none'" style="background:#25d366;color:#fff;font-weight:700;font-size:0.9rem;padding:10px 22px;border-radius:8px;text-decoration:none;">WhatsApp</a>
+        <button onclick="document.getElementById('modalAnuncio').style.display='none'" style="background:#3a3a3c;color:#d1d1d6;font-weight:600;font-size:0.9rem;padding:10px 22px;border-radius:8px;border:none;cursor:pointer;">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function() {
+    var modal = document.getElementById('modalAnuncio');
+    if (localStorage.getItem('modalVisto')) {
+      modal.style.display = 'none';
+    }
+    function cerrarYGuardar() {
+      modal.style.display = 'none';
+      localStorage.setItem('modalVisto', '1');
+    }
+    // Botón cerrar y punto rojo
+    modal.querySelectorAll('button, span[onclick]').forEach(function(el) {
+      el.addEventListener('click', cerrarYGuardar);
+    });
+    // Botón WhatsApp también cierra
+    modal.querySelector('a').addEventListener('click', cerrarYGuardar);
+    // Clic en el fondo
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) cerrarYGuardar();
+    });
+  })();
+</script>
+
 <!-- ── HEADER ── -->
 <header>
   <!-- Nav blanca -->
@@ -2562,7 +2606,7 @@ function cambiarIdioma(lang, btn) {
     { id: 6,  nombre: "DEPTO-ROMAN",    icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸'], 2027: [] } },
     { id: 7,  nombre: "CASA HUÉSPEDES", icono: "", direccion: "Providencia", paises: { 2026: [], 2027: [] } },
     { id: 8,  nombre: "CASA OASIS",     icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇲🇽','🇫🇷','🇺🇸','🇬🇧','🇩🇪','🇷🇴'], 2027: ['🇫🇷','🇬🇧'] } },
-    { id: 9,  nombre: "CASA PALMERA",   icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇫🇷','🇸🇪','🇵🇪'], 2027: ['🇫🇷','🇵🇪'] } },
+    { id: 9,  nombre: "CASA PALMERA",   icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇫🇷','🇸🇪','🇵🇪'], 2027: ['🇫🇷','🇵🇪','🇪🇸'] } },
     { id: 10, nombre: "CASA MAR",       icono: "", direccion: "Providencia", paises: { 2026: ['🇪🇸','🇫🇷'], 2027: [] } },
     { id: 11, nombre: "BLUE HOUSE",     icono: "", direccion: "Providencia", paises: { 2026: ['🇩🇪','🇫🇷','🇪🇸','🇵🇪','🇲🇽'], 2027: [] } },
     { id: 12, nombre: "CASA CASTILLO",  icono: "", direccion: "Providencia", paises: { 2026: ['🇩🇪','🇨🇱','🇫🇷','🇦🇷'], 2027: [] } },
@@ -4478,7 +4522,7 @@ function cambiarIdioma(lang, btn) {
     {
       id: 208, casaId: 9,
       nombre: "Habitación 10 - Piso 3",
-      precio: 370000, estado: "disponible", m2: 0,
+      precio: 370000, estado: "ocupado", m2: 0,
       bano: "compartido", amoblada: true,
       descripcion: "",
       imagenes: [
