@@ -929,11 +929,17 @@
     .ec-multi-carousel .carousel-container {
       height: 260px;
     }
+    /* Casa Mar: 2 carruseles en espacios comunes con el mismo formato compacto que un carrusel solo */
+    .ec-multi-carousel.ec-compact { width: max-content; max-width: 100%; }
+    .ec-multi-carousel.ec-compact .espacios-grid { grid-template-columns: repeat(auto-fill, 480px) !important; }
+    .ec-multi-carousel.ec-compact .carousel-container { height: 340px; }
     @media (max-width: 600px) {
       .ec-single-carousel .espacios-grid { grid-template-columns: 1fr !important; }
       .ec-single-carousel .carousel-container { height: 220px; }
       .ec-multi-carousel .espacios-grid { grid-template-columns: 1fr 1fr !important; }
       .ec-multi-carousel .carousel-container { height: 160px; }
+      .ec-multi-carousel.ec-compact .espacios-grid { grid-template-columns: 1fr !important; }
+      .ec-multi-carousel.ec-compact .carousel-container { height: 220px; }
     }
     .espacio-foto {
       position: relative;
@@ -1879,14 +1885,19 @@
     color: white;
   }
   .comunidad-strip-wrap {
-    overflow-x: auto;
-    scrollbar-width: none;
+    overflow-x: scroll;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
     margin: 0 -24px;
-    padding: 0 24px 10px;
+    padding: 0 24px 16px;
   }
-  .comunidad-strip-wrap::-webkit-scrollbar { display: none; }
+  .comunidad-strip-wrap::-webkit-scrollbar { display: block; height: 10px; }
+  .comunidad-strip-wrap::-webkit-scrollbar-track { background: #e3eaf7; border-radius: 99px; margin: 0 24px; }
+  .comunidad-strip-wrap::-webkit-scrollbar-thumb { background: var(--azul); border-radius: 99px; }
+  .comunidad-strip-wrap::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    .comunidad-strip-wrap { scrollbar-width: thin; scrollbar-color: var(--azul) #e3eaf7; }
+  }
   .comunidad-strip {
     display: flex;
     gap: 12px;
@@ -2546,6 +2557,25 @@ function cambiarIdioma(lang, btn) {
           <img src="./nuestra-comunidad/7.jpg" alt="Casa Blue House" style="width:100%;height:100%;object-fit:cover;display:block;">
           <div class="com-overlay">
             <p class="com-ev">Casa Blue House</p>
+          </div>
+        </div>
+        <div class="com-card">
+          <img src="./nuestra-comunidad/8.jpg" alt="Asado en el patio" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div class="com-overlay">
+            <p class="com-ev">Asado en el patio</p>
+            <p class="com-casa">Depto Roman</p>
+          </div>
+        </div>
+        <div class="com-card">
+          <img src="./nuestra-comunidad/9.jpg" alt="Noche de comunidad" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div class="com-overlay">
+            <p class="com-ev">Noche de comunidad</p>
+          </div>
+        </div>
+        <div class="com-card">
+          <img src="./nuestra-comunidad/10.jpg" alt="Cena de noche" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div class="com-overlay">
+            <p class="com-ev">Cena de noche</p>
           </div>
         </div>
         <div class="com-card com-ig-card">
@@ -6993,35 +7023,44 @@ function cambiarIdioma(lang, btn) {
                     <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-2/cocina-2.jpg" alt="Cocina 2-2" style="width: 100%; height: 100%; object-fit: cover;">
                     <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-2/cocina-2.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
                   </div>
-                  <div class="carousel-img" style="position: relative;">
-                    <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-2/cocina-3.jpg" alt="Cocina 2-3" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-2/cocina-3.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
-                  </div>
                 </div>
-                <button class="carousel-nav prev" onclick="carouselPrev('carousel-coc-2h', 3)">❮</button>
-                <button class="carousel-nav next" onclick="carouselNext('carousel-coc-2h', 3)">❯</button>
-                <div class="carousel-indicator" id="carousel-coc-2h-indicator">1 / 3</div>
+                <button class="carousel-nav prev" onclick="carouselPrev('carousel-coc-2h', 2)">❮</button>
+                <button class="carousel-nav next" onclick="carouselNext('carousel-coc-2h', 2)">❯</button>
+                <div class="carousel-indicator" id="carousel-coc-2h-indicator">1 / 2</div>
               </div>
             </div>
             <div style="position: relative;">
               <div class="carousel-container">
                 <div class="carousel-wrapper" id="carousel-coc-3h">
                   <div class="carousel-img" style="position: relative;">
-                    <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-3/cocina-1.jpg" alt="Cocina 3-1" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-3/cocina-1.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
+                    <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-3/casillero-1.jpg" alt="Casillero 1" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-3/casillero-1.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
                   </div>
                   <div class="carousel-img" style="position: relative;">
-                    <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-3/cocina-2.jpg" alt="Cocina 3-2" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-3/cocina-2.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
-                  </div>
-                  <div class="carousel-img" style="position: relative;">
-                    <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-3/cocina-3.jpg" alt="Cocina 3-3" style="width: 100%; height: 100%; object-fit: cover;">
-                    <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-3/cocina-3.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
+                    <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-3/casillero-2.jpg" alt="Casillero 2" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-3/casillero-2.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
                   </div>
                 </div>
-                <button class="carousel-nav prev" onclick="carouselPrev('carousel-coc-3h', 3)">❮</button>
-                <button class="carousel-nav next" onclick="carouselNext('carousel-coc-3h', 3)">❯</button>
-                <div class="carousel-indicator" id="carousel-coc-3h-indicator">1 / 3</div>
+                <button class="carousel-nav prev" onclick="carouselPrev('carousel-coc-3h', 2)">❮</button>
+                <button class="carousel-nav next" onclick="carouselNext('carousel-coc-3h', 2)">❯</button>
+                <div class="carousel-indicator" id="carousel-coc-3h-indicator">1 / 2</div>
+              </div>
+            </div>
+            <div style="position: relative;">
+              <div class="carousel-container">
+                <div class="carousel-wrapper" id="carousel-coc-4h">
+                  <div class="carousel-img" style="position: relative;">
+                    <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-4/refri-1.jpg" alt="Refrigerador 1" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-4/refri-1.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
+                  </div>
+                  <div class="carousel-img" style="position: relative;">
+                    <img loading="lazy" decoding="async" src="./casa-eulogia/cocina/carrusel-4/refri-2.jpg" alt="Refrigerador 2" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="expand-icon" onclick="abrirModal('./casa-eulogia/cocina/carrusel-4/refri-2.jpg')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
+                  </div>
+                </div>
+                <button class="carousel-nav prev" onclick="carouselPrev('carousel-coc-4h', 2)">❮</button>
+                <button class="carousel-nav next" onclick="carouselNext('carousel-coc-4h', 2)">❯</button>
+                <div class="carousel-indicator" id="carousel-coc-4h-indicator">1 / 2</div>
               </div>
             </div>
           </div>
@@ -9388,28 +9427,49 @@ function cambiarIdioma(lang, btn) {
             ${habitaciones.filter(h => h.casaId === 10 && (periodoActivo === "marzo-julio" ? (h.id >= 228 && h.id <= 231) : (h.id >= 237 && h.id <= 240))).map((h, i) => renderTarjeta(h, i + 1)).join("")}
           </div>
           <!-- ESPACIOS COMUNES TABS — Piso 1 -->
-          <div class="espacios-comunes">
-            <h3>PASILLOS</h3>
+          <div class="espacios-comunes ec-compact">
+            <h3>ESPACIOS COMUNES</h3>
             <div class="espacios-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
               <div style="position:relative;">
                 <div class="carousel-container">
                   <div class="carousel-wrapper" id="carousel-mar-p1-c1">
                     <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/pasillos/pasillo-1.jpg" alt="Pasillo 1" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/pasillos/pasillo-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/living/living-1.jpg" alt="Living 1" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/living/living-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
                     <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/pasillos/pasillo-2.jpg" alt="Pasillo 2" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/pasillos/pasillo-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/living/living-2.jpg" alt="Living 2" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/living/living-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
                     <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/pasillos/pasillo-3.jpg" alt="Pasillo 3" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/pasillos/pasillo-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/living/living-3.jpg" alt="Living 3" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/living/living-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
                   </div>
                   <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p1-c1',3)">❮</button>
                   <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p1-c1',3)">❯</button>
                   <div class="carousel-indicator" id="carousel-mar-p1-c1-indicator">1 / 3</div>
+                </div>
+              </div>
+              <div style="position:relative;">
+                <div class="carousel-container">
+                  <div class="carousel-wrapper" id="carousel-mar-p1-c5">
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/pasillos/pasillo-1.jpg" alt="Pasillo 1" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/pasillos/pasillo-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/pasillos/pasillo-2.jpg" alt="Pasillo 2" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/pasillos/pasillo-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/pasillos/pasillo-3.jpg" alt="Pasillo 3" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/pasillos/pasillo-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                  </div>
+                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p1-c5',3)">❮</button>
+                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p1-c5',3)">❯</button>
+                  <div class="carousel-indicator" id="carousel-mar-p1-c5-indicator">1 / 3</div>
                 </div>
               </div>
             </div>
@@ -9432,36 +9492,14 @@ function cambiarIdioma(lang, btn) {
                       <img loading="lazy" decoding="async" src="./casa-mar/cocina/cocina-3.jpg" alt="Cocina 3" style="width:100%;height:100%;object-fit:cover;">
                       <div class="expand-icon" onclick="abrirModal('./casa-mar/cocina/cocina-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
-                  </div>
-                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p1-c2',3)">❮</button>
-                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p1-c2',3)">❯</button>
-                  <div class="carousel-indicator" id="carousel-mar-p1-c2-indicator">1 / 3</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="espacios-comunes">
-            <h3>PATIO</h3>
-            <div class="espacios-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
-              <div style="position:relative;">
-                <div class="carousel-container">
-                  <div class="carousel-wrapper" id="carousel-mar-p1-c3">
                     <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/patio/Patio-1.jpg" alt="Patio 1" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/Patio-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
-                    </div>
-                    <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/patio/Patio-2.jpg" alt="Patio 2" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/Patio-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
-                    </div>
-                    <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/patio/Patio-3.jpg" alt="Patio 3" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/Patio-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                      <img loading="lazy" decoding="async" src="./casa-mar/cocina/cocina-4.jpg" alt="Cocina 4" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/cocina/cocina-4.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
                   </div>
-                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p1-c3',3)">❮</button>
-                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p1-c3',3)">❯</button>
-                  <div class="carousel-indicator" id="carousel-mar-p1-c3-indicator">1 / 3</div>
+                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p1-c2',4)">❮</button>
+                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p1-c2',4)">❯</button>
+                  <div class="carousel-indicator" id="carousel-mar-p1-c2-indicator">1 / 4</div>
                 </div>
               </div>
             </div>
@@ -9492,6 +9530,36 @@ function cambiarIdioma(lang, btn) {
               </div>
             </div>
           </div>
+          <div class="espacios-comunes">
+            <h3>PATIO</h3>
+            <div class="espacios-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+              <div style="position:relative;">
+                <div class="carousel-container">
+                  <div class="carousel-wrapper" id="carousel-mar-p1-c3">
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/patio/patio-1.jpg" alt="Patio 1" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/patio-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/patio/patio-2.jpg" alt="Patio 2" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/patio-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/patio/patio-3.jpg" alt="Patio 3" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/patio-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/patio/patio-4.jpg" alt="Patio 4" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/patio-4.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                  </div>
+                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p1-c3',4)">❮</button>
+                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p1-c3',4)">❯</button>
+                  <div class="carousel-indicator" id="carousel-mar-p1-c3-indicator">1 / 4</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <div id="vina-piso-2" style="display:none">
           <div style="margin:32px 0;padding:20px;background:linear-gradient(135deg,var(--teal-lt) 0%,rgba(255,255,255,0.5) 100%);border:2px solid var(--teal);border-radius:12px;">
@@ -9501,28 +9569,49 @@ function cambiarIdioma(lang, btn) {
             ${habitaciones.filter(h => h.casaId === 10 && (periodoActivo === "marzo-julio" ? (h.id >= 232 && h.id <= 236) : (h.id >= 241 && h.id <= 245))).map((h, i) => renderTarjeta(h, i + 1)).join("")}
           </div>
           <!-- ESPACIOS COMUNES TABS — Piso 2 -->
-          <div class="espacios-comunes">
-            <h3>PASILLOS</h3>
+          <div class="espacios-comunes ec-compact">
+            <h3>ESPACIOS COMUNES</h3>
             <div class="espacios-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
               <div style="position:relative;">
                 <div class="carousel-container">
                   <div class="carousel-wrapper" id="carousel-mar-p2-c1">
                     <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/pasillos/pasillo-1.jpg" alt="Pasillo 1" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/pasillos/pasillo-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/living/living-1.jpg" alt="Living 1" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/living/living-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
                     <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/pasillos/pasillo-2.jpg" alt="Pasillo 2" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/pasillos/pasillo-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/living/living-2.jpg" alt="Living 2" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/living/living-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
                     <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/pasillos/pasillo-3.jpg" alt="Pasillo 3" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/pasillos/pasillo-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/living/living-3.jpg" alt="Living 3" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/living/living-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
                   </div>
                   <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p2-c1',3)">❮</button>
                   <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p2-c1',3)">❯</button>
                   <div class="carousel-indicator" id="carousel-mar-p2-c1-indicator">1 / 3</div>
+                </div>
+              </div>
+              <div style="position:relative;">
+                <div class="carousel-container">
+                  <div class="carousel-wrapper" id="carousel-mar-p2-c5">
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/pasillos/pasillo-1.jpg" alt="Pasillo 1" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/pasillos/pasillo-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/pasillos/pasillo-2.jpg" alt="Pasillo 2" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/pasillos/pasillo-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/espacios-comunes/pasillos/pasillo-3.jpg" alt="Pasillo 3" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/espacios-comunes/pasillos/pasillo-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                  </div>
+                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p2-c5',3)">❮</button>
+                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p2-c5',3)">❯</button>
+                  <div class="carousel-indicator" id="carousel-mar-p2-c5-indicator">1 / 3</div>
                 </div>
               </div>
             </div>
@@ -9545,36 +9634,14 @@ function cambiarIdioma(lang, btn) {
                       <img loading="lazy" decoding="async" src="./casa-mar/cocina/cocina-3.jpg" alt="Cocina 3" style="width:100%;height:100%;object-fit:cover;">
                       <div class="expand-icon" onclick="abrirModal('./casa-mar/cocina/cocina-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
-                  </div>
-                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p2-c2',3)">❮</button>
-                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p2-c2',3)">❯</button>
-                  <div class="carousel-indicator" id="carousel-mar-p2-c2-indicator">1 / 3</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="espacios-comunes">
-            <h3>PATIO</h3>
-            <div class="espacios-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
-              <div style="position:relative;">
-                <div class="carousel-container">
-                  <div class="carousel-wrapper" id="carousel-mar-p2-c3">
                     <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/patio/Patio-1.jpg" alt="Patio 1" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/Patio-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
-                    </div>
-                    <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/patio/Patio-2.jpg" alt="Patio 2" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/Patio-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
-                    </div>
-                    <div class="carousel-img" style="position:relative;">
-                      <img loading="lazy" decoding="async" src="./casa-mar/patio/Patio-3.jpg" alt="Patio 3" style="width:100%;height:100%;object-fit:cover;">
-                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/Patio-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                      <img loading="lazy" decoding="async" src="./casa-mar/cocina/cocina-4.jpg" alt="Cocina 4" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/cocina/cocina-4.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
                   </div>
-                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p2-c3',3)">❮</button>
-                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p2-c3',3)">❯</button>
-                  <div class="carousel-indicator" id="carousel-mar-p2-c3-indicator">1 / 3</div>
+                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p2-c2',4)">❮</button>
+                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p2-c2',4)">❯</button>
+                  <div class="carousel-indicator" id="carousel-mar-p2-c2-indicator">1 / 4</div>
                 </div>
               </div>
             </div>
@@ -9589,10 +9656,48 @@ function cambiarIdioma(lang, btn) {
                       <img loading="lazy" decoding="async" src="./casa-mar/piso-2/bano-piso-2/bano-1-1-1.jpg" alt="Baño 1" style="width:100%;height:100%;object-fit:cover;">
                       <div class="expand-icon" onclick="abrirModal('./casa-mar/piso-2/bano-piso-2/bano-1-1-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
                     </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/piso-2/bano-piso-2/bano-1-1-2.jpg" alt="Baño 2" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/piso-2/bano-piso-2/bano-1-1-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/piso-2/bano-piso-2/bano-1-1-3.jpg" alt="Baño 3" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/piso-2/bano-piso-2/bano-1-1-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
                   </div>
-                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p2-c4',1)">❮</button>
-                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p2-c4',1)">❯</button>
-                  <div class="carousel-indicator" id="carousel-mar-p2-c4-indicator">1 / 1</div>
+                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p2-c4',3)">❮</button>
+                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p2-c4',3)">❯</button>
+                  <div class="carousel-indicator" id="carousel-mar-p2-c4-indicator">1 / 3</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="espacios-comunes">
+            <h3>PATIO</h3>
+            <div class="espacios-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+              <div style="position:relative;">
+                <div class="carousel-container">
+                  <div class="carousel-wrapper" id="carousel-mar-p2-c3">
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/patio/patio-1.jpg" alt="Patio 1" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/patio-1.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/patio/patio-2.jpg" alt="Patio 2" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/patio-2.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/patio/patio-3.jpg" alt="Patio 3" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/patio-3.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                    <div class="carousel-img" style="position:relative;">
+                      <img loading="lazy" decoding="async" src="./casa-mar/patio/patio-4.jpg" alt="Patio 4" style="width:100%;height:100%;object-fit:cover;">
+                      <div class="expand-icon" onclick="abrirModal('./casa-mar/patio/patio-4.jpg')"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></div>
+                    </div>
+                  </div>
+                  <button class="carousel-nav prev" onclick="carouselPrev('carousel-mar-p2-c3',4)">❮</button>
+                  <button class="carousel-nav next" onclick="carouselNext('carousel-mar-p2-c3',4)">❯</button>
+                  <div class="carousel-indicator" id="carousel-mar-p2-c3-indicator">1 / 4</div>
                 </div>
               </div>
             </div>
